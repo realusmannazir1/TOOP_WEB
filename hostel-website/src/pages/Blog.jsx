@@ -69,16 +69,16 @@ export default function Blog() {
 }
 
 const s = {
-  hero: { background: 'linear-gradient(135deg, #2563eb 0%, #1e40af 100%)', color: 'white', padding: '4rem 1rem', textAlign: 'center' },
+  hero: { background: 'linear-gradient(135deg, var(--hero-from) 0%, var(--hero-to) 100%)', color: 'var(--text-inverse)', padding: '4rem 1rem', textAlign: 'center' },
   title: { fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: '700', marginBottom: '0.5rem' },
   subtitle: { fontSize: '1.125rem', opacity: 0.95 },
-  section: { padding: '4rem 1rem' },
+  section: { padding: '4rem 1rem', backgroundColor: 'var(--bg)' },
   container: { maxWidth: '1200px', margin: '0 auto' },
   categories: { display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '2rem', justifyContent: 'center' },
   catBtn: { padding: '0.5rem 1rem', borderRadius: '8px', border: 'none', cursor: 'pointer', fontWeight: '600', transition: 'all 0.2s' },
   grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '2rem' },
   meta: { display: 'flex', gap: '1rem', margin: '1rem 0', fontSize: '0.875rem', alignItems: 'center' },
-  badge: { backgroundColor: '#fef3c7', color: '#a16207', padding: '0.25rem 0.75rem', borderRadius: '4px', fontWeight: '600' },
-  date: { color: '#6b7280' },
-  readMore: { background: 'none', border: 'none', color: '#2563eb', cursor: 'pointer', fontWeight: '600', fontSize: '0.875rem', marginTop: '0.5rem', padding: 0 },
+  badge: { backgroundColor: 'var(--primary-light)', color: 'var(--primary)', padding: '0.25rem 0.75rem', borderRadius: '4px', fontWeight: '600' },
+  date: { color: 'var(--text-muted)' },
+  readMore: { background: 'none', border: 'none', color: 'var(--primary)', cursor: 'pointer', fontWeight: '600', fontSize: '0.875rem', marginTop: '0.5rem', padding: 0 },
 };

@@ -28,7 +28,7 @@ export default function Footer() {
           </div>
           <div>
             <h4 style={s.heading}>Connect</h4>
-            <a href="https://wa.me/923001234567" target="_blank" rel="noopener noreferrer" style={s.waBtn}>
+            <a href="https://wa.me/923159451744" target="_blank" rel="noopener noreferrer" style={s.waBtn}>
               💬 WhatsApp Us
             </a>
           </div>
@@ -43,14 +43,14 @@ export default function Footer() {
 }
 
 const s = {
-  footer: { backgroundColor: '#1f2937', color: '#f3f4f6', padding: '3rem 1rem 1.5rem' },
+  footer: { backgroundColor: 'var(--surface)', borderTop: '1px solid var(--border)', color: 'var(--text)', padding: '3rem 1rem 1.5rem' },
   container: { maxWidth: '1200px', margin: '0 auto' },
   grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '2rem', marginBottom: '2rem' },
-  heading: { color: 'white', marginBottom: '1rem', fontSize: '1rem', fontWeight: '700' },
-  text: { color: '#9ca3af', fontSize: '0.875rem', marginBottom: '0.5rem' },
+  heading: { color: 'var(--text)', marginBottom: '1rem', fontSize: '1rem', fontWeight: '700' },
+  text: { color: 'var(--text-muted)', fontSize: '0.875rem', marginBottom: '0.5rem' },
   list: { listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem' },
-  link: { color: '#9ca3af', fontSize: '0.875rem', textDecoration: 'none', transition: 'color 0.2s' },
-  waBtn: { display: 'inline-block', backgroundColor: '#10b981', color: 'white', padding: '0.625rem 1.25rem', borderRadius: '8px', fontWeight: '600', fontSize: '0.875rem', textDecoration: 'none' },
-  divider: { height: '1px', backgroundColor: '#374151', margin: '1.5rem 0' },
+  link: { color: 'var(--text-muted)', fontSize: '0.875rem', textDecoration: 'none', transition: 'color 0.2s' },
+  waBtn: { display: 'inline-block', backgroundColor: 'var(--secondary)', color: 'white', padding: '0.625rem 1.25rem', borderRadius: '8px', fontWeight: '600', fontSize: '0.875rem', textDecoration: 'none' },
+  divider: { height: '1px', backgroundColor: 'var(--border)', margin: '1.5rem 0' },
   bottom: { textAlign: 'center' },
 };

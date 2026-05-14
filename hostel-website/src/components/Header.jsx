@@ -1,6 +1,7 @@
 import styles from './Header.module.css';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import ThemeSwitcher from './ThemeSwitcher';
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -11,13 +12,6 @@ export default function Header() {
         <div className={styles.logo}>
           <h2>🏨 HostelHub</h2>
         </div>
-        
-        <button 
-          className={styles.mobileMenuBtn} 
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          ☰
-        </button>
 
         <nav className={`${styles.nav} ${menuOpen ? styles.active : ''}`}>
           <Link to="/" onClick={() => setMenuOpen(false)}>Home</Link>
@@ -28,9 +22,15 @@ export default function Header() {
           <Link to="/contact" onClick={() => setMenuOpen(false)}>Contact</Link>
         </nav>
 
-        <a href="https://wa.me/923001234567" target="_blank" rel="noopener noreferrer" className={styles.whatsapp}>
-          💬 WhatsApp
-        </a>
+        <div className={styles.actions}>
+          <ThemeSwitcher />
+          <a href="https://wa.me/923159451744" target="_blank" rel="noopener noreferrer" className={styles.whatsapp}>
+            💬 WhatsApp
+          </a>
+          <button className={styles.mobileMenuBtn} onClick={() => setMenuOpen(!menuOpen)}>
+            {menuOpen ? '✕' : '☰'}
+          </button>
+        </div>
       </div>
     </header>
   );

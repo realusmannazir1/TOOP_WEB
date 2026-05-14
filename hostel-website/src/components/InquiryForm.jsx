@@ -40,7 +40,7 @@ export default function InquiryForm({ onSuccess }) {
       const msg = encodeURIComponent(
         `Hi! I'm ${formData.name}. I'm interested in ${formData.service}. Phone: ${formData.phone}`
       );
-      window.open(`https://wa.me/923001234567?text=${msg}`, '_blank');
+      window.open(`https://wa.me/923159451744?text=${msg}`, '_blank');
       setFormData({ name: '', phone: '', email: '', service: 'accommodation', message: '', agreeTerms: false });
       setTimeout(() => { setSuccess(false); onSuccess?.(); }, 3000);
     } catch (err) {
@@ -106,9 +106,9 @@ export default function InquiryForm({ onSuccess }) {
 const s = {
   form: { display: 'flex', flexDirection: 'column', gap: '1rem' },
   group: { display: 'flex', flexDirection: 'column', gap: '0.5rem' },
-  label: { fontWeight: '600', color: '#1f2937', fontSize: '0.875rem' },
-  input: { padding: '0.75rem', border: '1px solid #d1d5db', borderRadius: '8px', fontSize: '1rem', width: '100%', boxSizing: 'border-box' },
-  checkbox: { display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.875rem' },
-  success: { backgroundColor: '#d1fae5', color: '#065f46', padding: '1rem', borderRadius: '8px', textAlign: 'center', fontWeight: '600' },
+  label: { fontWeight: '600', color: 'var(--text)', fontSize: '0.875rem' },
+  input: { padding: '0.75rem', border: '1px solid var(--border)', borderRadius: '8px', fontSize: '1rem', width: '100%', boxSizing: 'border-box', backgroundColor: 'var(--surface)', color: 'var(--text)' },
+  checkbox: { display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.875rem', color: 'var(--text-muted)' },
+  success: { backgroundColor: 'var(--primary-light)', color: 'var(--primary)', padding: '1rem', borderRadius: '8px', textAlign: 'center', fontWeight: '600' },
   errorBox: { backgroundColor: '#fee2e2', color: '#991b1b', padding: '1rem', borderRadius: '8px', textAlign: 'center' },
 };

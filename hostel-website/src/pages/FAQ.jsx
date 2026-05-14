@@ -67,7 +67,7 @@ export default function FAQ() {
         <div style={s.container}>
           <h2>Didn't find your answer?</h2>
           <p style={{ opacity: 0.9, marginBottom: '1rem' }}>Contact us on WhatsApp for more information</p>
-          <button onClick={() => window.open('https://wa.me/923001234567?text=Hi!%20I%20have%20a%20question', '_blank')} style={s.waBtn}>
+          <button onClick={() => window.open('https://wa.me/923159451744?text=Hi!%20I%20have%20a%20question', '_blank')} style={s.waBtn}>
             💬 WhatsApp Us
           </button>
         </div>
@@ -77,17 +77,17 @@ export default function FAQ() {
 }
 
 const s = {
-  hero: { background: 'linear-gradient(135deg, #2563eb 0%, #1e40af 100%)', color: 'white', padding: '4rem 1rem', textAlign: 'center' },
+  hero: { background: 'linear-gradient(135deg, var(--hero-from) 0%, var(--hero-to) 100%)', color: 'var(--text-inverse)', padding: '4rem 1rem', textAlign: 'center' },
   title: { fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: '700', marginBottom: '0.5rem' },
   subtitle: { fontSize: '1.125rem', opacity: 0.95 },
-  section: { padding: '4rem 1rem' },
+  section: { padding: '4rem 1rem', backgroundColor: 'var(--bg)' },
   container: { maxWidth: '800px', margin: '0 auto' },
   categories: { display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '2rem', justifyContent: 'center' },
   catBtn: { padding: '0.5rem 1rem', borderRadius: '8px', border: 'none', cursor: 'pointer', fontWeight: '600', transition: 'all 0.2s' },
   list: { display: 'flex', flexDirection: 'column', gap: '1rem' },
-  item: { backgroundColor: 'white', borderRadius: '8px', overflow: 'hidden', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' },
-  question: { width: '100%', padding: '1.5rem', border: 'none', background: 'white', cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '1rem', fontWeight: '600', color: '#1f2937', textAlign: 'left' },
-  answer: { padding: '1.5rem', backgroundColor: '#f9fafb', borderTop: '1px solid #e5e7eb', color: '#4b5563', lineHeight: '1.6' },
-  cta: { background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', color: 'white', padding: '4rem 1rem', textAlign: 'center' },
-  waBtn: { background: 'white', color: '#10b981', padding: '0.75rem 2rem', borderRadius: '8px', border: 'none', fontWeight: '600', cursor: 'pointer', fontSize: '1rem' },
+  item: { backgroundColor: 'var(--surface)', borderRadius: '12px', overflow: 'hidden', boxShadow: 'var(--shadow)', border: '1px solid var(--border)' },
+  question: { width: '100%', padding: '1.5rem', border: 'none', background: 'var(--surface)', cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '1rem', fontWeight: '600', color: 'var(--text)', textAlign: 'left' },
+  answer: { padding: '1.5rem', backgroundColor: 'var(--surface-alt)', borderTop: '1px solid var(--border)', color: 'var(--text-muted)', lineHeight: '1.6' },
+  cta: { background: 'linear-gradient(135deg, var(--cta-from) 0%, var(--cta-to) 100%)', color: 'var(--text-inverse)', padding: '4rem 1rem', textAlign: 'center' },
+  waBtn: { background: 'var(--secondary)', color: 'white', padding: '0.75rem 2rem', borderRadius: '8px', border: 'none', fontWeight: '600', cursor: 'pointer', fontSize: '1rem' },
 };

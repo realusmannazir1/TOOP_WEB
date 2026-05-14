@@ -1,21 +1,24 @@
 export default function Button({ children, variant = 'primary', size = 'md', fullWidth = false, ...props }) {
-  const styles = {
-    button: {
-      padding: size === 'sm' ? '0.5rem 1rem' : size === 'lg' ? '1rem 2rem' : '0.75rem 1.5rem',
-      fontSize: size === 'sm' ? '0.875rem' : size === 'lg' ? '1.125rem' : '1rem',
-      borderRadius: '8px',
-      border: 'none',
-      cursor: 'pointer',
-      fontWeight: '600',
-      transition: 'all 0.2s',
-      width: fullWidth ? '100%' : 'auto',
-      backgroundColor: variant === 'primary' ? '#2563eb' : variant === 'secondary' ? '#10b981' : '#6b7280',
-      color: 'white',
-    },
+  const bg = variant === 'primary' ? 'var(--primary)' : variant === 'secondary' ? 'var(--secondary)' : 'var(--surface-alt)';
+  const color = variant === 'ghost' ? 'var(--text)' : 'white';
+
+  const style = {
+    padding: size === 'sm' ? '0.5rem 1rem' : size === 'lg' ? '0.875rem 2rem' : '0.7rem 1.5rem',
+    fontSize: size === 'sm' ? '0.8rem' : size === 'lg' ? '1rem' : '0.9rem',
+    borderRadius: 'var(--radius)',
+    border: variant === 'ghost' ? '1px solid var(--border)' : 'none',
+    cursor: 'pointer',
+    fontWeight: '600',
+    transition: 'all 0.2s',
+    width: fullWidth ? '100%' : 'auto',
+    backgroundColor: bg,
+    color,
+    letterSpacing: '0.01em',
+    ...props.style,
   };
 
   return (
-    <button style={styles.button} {...props}>
+    <button style={style} {...props}>
       {children}
     </button>
   );

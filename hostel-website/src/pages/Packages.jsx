@@ -68,17 +68,17 @@ export default function Packages() {
 }
 
 const s = {
-  hero: { background: 'linear-gradient(135deg, #2563eb 0%, #1e40af 100%)', color: 'white', padding: '4rem 1rem', textAlign: 'center' },
+  hero: { background: 'linear-gradient(135deg, var(--hero-from) 0%, var(--hero-to) 100%)', color: 'var(--text-inverse)', padding: '4rem 1rem', textAlign: 'center' },
   title: { fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: '700', marginBottom: '0.5rem' },
   subtitle: { fontSize: '1.125rem', opacity: 0.95 },
-  section: { padding: '4rem 1rem' },
+  section: { padding: '4rem 1rem', backgroundColor: 'var(--bg)' },
   container: { maxWidth: '1200px', margin: '0 auto' },
   grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' },
-  price: { fontSize: '1.5rem', fontWeight: '700', color: '#2563eb', margin: '1rem 0' },
+  price: { fontSize: '1.5rem', fontWeight: '700', color: 'var(--primary)', margin: '1rem 0' },
   inclusions: { display: 'flex', flexDirection: 'column', gap: '0.5rem', margin: '0.5rem 0' },
-  inclusion: { fontSize: '0.875rem', color: '#4b5563' },
-  overlay: { position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: '1rem' },
-  modal: { backgroundColor: 'white', borderRadius: '8px', padding: '2rem', maxWidth: '500px', width: '100%', position: 'relative', maxHeight: '90vh', overflowY: 'auto' },
-  close: { position: 'absolute', top: '1rem', right: '1rem', background: 'none', border: 'none', fontSize: '1.5rem', cursor: 'pointer', color: '#6b7280' },
-  modalPrice: { fontSize: '1.25rem', fontWeight: '600', color: '#2563eb', marginBottom: '1rem' },
+  inclusion: { fontSize: '0.875rem', color: 'var(--text-muted)' },
+  overlay: { position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: '1rem' },
+  modal: { backgroundColor: 'var(--surface)', borderRadius: '12px', padding: '2rem', maxWidth: '500px', width: '100%', position: 'relative', maxHeight: '90vh', overflowY: 'auto', border: '1px solid var(--border)' },
+  close: { position: 'absolute', top: '1rem', right: '1rem', background: 'none', border: 'none', fontSize: '1.5rem', cursor: 'pointer', color: 'var(--text-muted)' },
+  modalPrice: { fontSize: '1.25rem', fontWeight: '600', color: 'var(--primary)', marginBottom: '1rem' },
 };
