@@ -76,6 +76,36 @@ export default function MyComponent() {
 - Apply conditional classes with template literals: `` `${styles.nav} ${isOpen ? styles.active : ''}` ``
 - Use inline styles only for layout-level concerns (flexbox wrappers in App.jsx)
 - Global styles go in `src/styles/globals.css` and are imported in App.jsx
+- **CRITICAL: Never hardcode color values in page or component files. Always use CSS variables (`var(--primary)`, `var(--surface)`, etc.) so all 7 themes work correctly.**
+
+---
+
+## CSS Variables Reference
+All themes expose these variables — always use them instead of hardcoded colors:
+
+| Variable | Purpose |
+|----------|---------|
+| `var(--primary)` | Primary brand color |
+| `var(--primary-dark)` | Darker primary (hover states) |
+| `var(--primary-light)` | Light primary (badges, backgrounds) |
+| `var(--secondary)` | Secondary/accent color (WhatsApp green in light) |
+| `var(--secondary-dark)` | Darker secondary |
+| `var(--accent)` | Highlight color (stars, badges) |
+| `var(--bg)` | Page background |
+| `var(--surface)` | Card/panel background |
+| `var(--surface-alt)` | Alternate section background |
+| `var(--border)` | Border color |
+| `var(--text)` | Primary text |
+| `var(--text-muted)` | Secondary/muted text |
+| `var(--text-inverse)` | Text on dark/colored backgrounds |
+| `var(--hero-from)` | Hero gradient start |
+| `var(--hero-to)` | Hero gradient end |
+| `var(--cta-from)` | CTA section gradient start |
+| `var(--cta-to)` | CTA section gradient end |
+| `var(--shadow)` | Small shadow |
+| `var(--shadow-md)` | Medium shadow |
+| `var(--shadow-lg)` | Large shadow |
+| `var(--radius)` | Border radius (8px) |
 
 ---
 
@@ -203,3 +233,24 @@ slug: title.toLowerCase().replace(/\s+/g, '-')
 - Shared frontend utilities → `hostel-website/src/utils/`
 - API call functions → `hostel-website/src/services/`
 - Custom React hooks → `hostel-website/src/hooks/`
+
+---
+
+## Running the Project
+
+### Every time (quickest way)
+Double-click `start.bat` in the project root — opens backend and frontend in separate terminal windows automatically.
+
+### Manual
+```bash
+# Terminal 1 — Backend
+cd hostel-backend && npm run dev
+
+# Terminal 2 — Frontend
+cd hostel-website && npm run dev
+```
+
+### URLs
+- Frontend: http://localhost:5173
+- Backend API: http://localhost:5000/api
+- Health check: http://localhost:5000/api/health
