@@ -1,9 +1,9 @@
 const express = require('express');
 const Inquiry = require('../models/Inquiry');
+const { sendWhatsAppNotification } = require('../utils/whatsapp');
 
 const router = express.Router();
 
-// Create new inquiry
 router.post('/', async (req, res) => {
   try {
     const { name, phone, email, service, message } = req.body;
@@ -12,26 +12,17 @@ router.post('/', async (req, res) => {
       return res.status(400).json({ error: 'Name and phone are required' });
     }
 
-    const inquiry = new Inquiry({
-      name,
-      phone,
-      email,
-      service,
-      message,
-    });
-
+    const inquiry = new Inquiry({ name, phone, email, service, message });
     await inquiry.save();
 
-    res.status(201).json({
-      message: 'Inquiry submitted successfully',
-      inquiry,
-    });
+    sendWhatsAppNotification(inquiry);
+
+    res.status(201).json({ message: 'Inquiry submitted successfully', inquiry });
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
 });
 
-// Get all inquiries
 router.get('/', async (req, res) => {
   try {
     const inquiries = await Inquiry.find().sort({ createdAt: -1 });
@@ -41,20 +32,16 @@ router.get('/', async (req, res) => {
   }
 });
 
-// Get inquiry by ID
 router.get('/:id', async (req, res) => {
   try {
     const inquiry = await Inquiry.findById(req.params.id);
-    if (!inquiry) {
-      return res.status(404).json({ error: 'Inquiry not found' });
-    }
+    if (!inquiry) return res.status(404).json({ error: 'Inquiry not found' });
     res.json({ inquiry });
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
 });
 
-// Update inquiry status
 router.put('/:id/status', async (req, res) => {
   try {
     const { status } = req.body;

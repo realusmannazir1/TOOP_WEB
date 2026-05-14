@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Button from './Button';
+import { api } from '../services/api';
 
 export default function InquiryForm({ onSuccess }) {
   const [formData, setFormData] = useState({
@@ -12,96 +13,69 @@ export default function InquiryForm({ onSuccess }) {
   });
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [error, setError] = useState('');
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: type === 'checkbox' ? checked : value,
-    }));
+    setFormData(prev => ({ ...prev, [name]: type === 'checkbox' ? checked : value }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    if (!formData.name || !formData.phone || !formData.agreeTerms) {
-      alert('Please fill all required fields');
+    if (!formData.agreeTerms) {
+      setError('Please agree to be contacted via WhatsApp');
       return;
     }
-
     setLoading(true);
-    
-    // Simulate API call
-    setTimeout(() => {
-      setLoading(false);
+    setError('');
+    try {
+      await api.submitInquiry({
+        name: formData.name,
+        phone: formData.phone,
+        email: formData.email,
+        service: formData.service,
+        message: formData.message,
+      });
       setSuccess(true);
-      
-      // Send WhatsApp message
-      const message = encodeURIComponent(
+      const msg = encodeURIComponent(
         `Hi! I'm ${formData.name}. I'm interested in ${formData.service}. Phone: ${formData.phone}`
       );
-      window.open(`https://wa.me/923001234567?text=${message}`, '_blank');
-      
-      // Reset form
-      setFormData({
-        name: '',
-        phone: '',
-        email: '',
-        service: 'accommodation',
-        message: '',
-        agreeTerms: false,
-      });
-      
-      setTimeout(() => setSuccess(false), 3000);
-      onSuccess?.();
-    }, 1000);
+      window.open(`https://wa.me/923001234567?text=${msg}`, '_blank');
+      setFormData({ name: '', phone: '', email: '', service: 'accommodation', message: '', agreeTerms: false });
+      setTimeout(() => { setSuccess(false); onSuccess?.(); }, 3000);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <form onSubmit={handleSubmit} style={styles.form}>
-      {success && <div style={styles.success}>✓ Inquiry submitted! Opening WhatsApp...</div>}
-      
-      <div style={styles.formGroup}>
-        <label style={styles.label}>Name *</label>
-        <input
-          type="text"
-          name="name"
-          value={formData.name}
-          onChange={handleChange}
-          placeholder="Your name"
-          required
-          style={styles.input}
-        />
+    <form onSubmit={handleSubmit} style={s.form}>
+      {success && <div style={s.success}>✓ Inquiry submitted! Opening WhatsApp...</div>}
+      {error && <div style={s.errorBox}>{error}</div>}
+
+      <div style={s.group}>
+        <label style={s.label}>Name *</label>
+        <input type="text" name="name" value={formData.name} onChange={handleChange}
+          placeholder="Your name" required style={s.input} />
       </div>
 
-      <div style={styles.formGroup}>
-        <label style={styles.label}>Phone/WhatsApp *</label>
-        <input
-          type="tel"
-          name="phone"
-          value={formData.phone}
-          onChange={handleChange}
-          placeholder="+92 300 1234567"
-          required
-          style={styles.input}
-        />
+      <div style={s.group}>
+        <label style={s.label}>Phone / WhatsApp *</label>
+        <input type="tel" name="phone" value={formData.phone} onChange={handleChange}
+          placeholder="+92 300 1234567" required style={s.input} />
       </div>
 
-      <div style={styles.formGroup}>
-        <label style={styles.label}>Email</label>
-        <input
-          type="email"
-          name="email"
-          value={formData.email}
-          onChange={handleChange}
-          placeholder="your@email.com"
-          style={styles.input}
-        />
+      <div style={s.group}>
+        <label style={s.label}>Email</label>
+        <input type="email" name="email" value={formData.email} onChange={handleChange}
+          placeholder="your@email.com" style={s.input} />
       </div>
 
-      <div style={styles.formGroup}>
-        <label style={styles.label}>Interested Service/Package</label>
-        <select name="service" value={formData.service} onChange={handleChange} style={styles.input}>
+      <div style={s.group}>
+        <label style={s.label}>Service / Package</label>
+        <select name="service" value={formData.service} onChange={handleChange} style={s.input}>
           <option value="accommodation">Accommodation</option>
           <option value="tour">Tour Package</option>
           <option value="event">Event Hosting</option>
@@ -109,27 +83,16 @@ export default function InquiryForm({ onSuccess }) {
         </select>
       </div>
 
-      <div style={styles.formGroup}>
-        <label style={styles.label}>Message</label>
-        <textarea
-          name="message"
-          value={formData.message}
-          onChange={handleChange}
-          placeholder="Tell us more about your needs..."
-          rows="4"
-          style={{ ...styles.input, fontFamily: 'inherit' }}
-        />
+      <div style={s.group}>
+        <label style={s.label}>Message</label>
+        <textarea name="message" value={formData.message} onChange={handleChange}
+          placeholder="Tell us more about your needs..." rows="4"
+          style={{ ...s.input, fontFamily: 'inherit', resize: 'vertical' }} />
       </div>
 
-      <div style={styles.checkbox}>
-        <input
-          type="checkbox"
-          id="terms"
-          name="agreeTerms"
-          checked={formData.agreeTerms}
-          onChange={handleChange}
-          required
-        />
+      <div style={s.checkbox}>
+        <input type="checkbox" id="terms" name="agreeTerms"
+          checked={formData.agreeTerms} onChange={handleChange} required />
         <label htmlFor="terms">I agree to be contacted via WhatsApp</label>
       </div>
 
@@ -140,44 +103,12 @@ export default function InquiryForm({ onSuccess }) {
   );
 }
 
-const styles = {
-  form: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '1rem',
-    backgroundColor: 'white',
-    padding: '2rem',
-    borderRadius: '8px',
-    boxShadow: '0 1px 3px rgba(0, 0, 0, 0.1)',
-  },
-  formGroup: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '0.5rem',
-  },
-  label: {
-    fontWeight: '600',
-    color: '#1f2937',
-    fontSize: '0.875rem',
-  },
-  input: {
-    padding: '0.75rem',
-    border: '1px solid #d1d5db',
-    borderRadius: '8px',
-    fontSize: '1rem',
-    transition: 'border-color 0.2s',
-  },
-  checkbox: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '0.5rem',
-  },
-  success: {
-    backgroundColor: '#d1fae5',
-    color: '#065f46',
-    padding: '1rem',
-    borderRadius: '8px',
-    textAlign: 'center',
-    fontWeight: '600',
-  },
+const s = {
+  form: { display: 'flex', flexDirection: 'column', gap: '1rem' },
+  group: { display: 'flex', flexDirection: 'column', gap: '0.5rem' },
+  label: { fontWeight: '600', color: '#1f2937', fontSize: '0.875rem' },
+  input: { padding: '0.75rem', border: '1px solid #d1d5db', borderRadius: '8px', fontSize: '1rem', width: '100%', boxSizing: 'border-box' },
+  checkbox: { display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.875rem' },
+  success: { backgroundColor: '#d1fae5', color: '#065f46', padding: '1rem', borderRadius: '8px', textAlign: 'center', fontWeight: '600' },
+  errorBox: { backgroundColor: '#fee2e2', color: '#991b1b', padding: '1rem', borderRadius: '8px', textAlign: 'center' },
 };
