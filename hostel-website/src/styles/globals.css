@@ -297,3 +297,8 @@ p {
     padding: 2rem 1rem;
   }
 }
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}

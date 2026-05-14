@@ -11,6 +11,11 @@ const FALLBACK_POSTS = [
   { _id: '6', title: 'Day Trips from Islamabad', excerpt: 'Exciting day trip options for exploring the region beyond the city.', category: 'Travel Guide', publishedAt: '2024-04-20' },
 ];
 
+function readTime(text = '') {
+  const words = text.split(/\s+/).length;
+  return `${Math.max(1, Math.ceil(words / 200))} min read`;
+}
+
 export default function Blog() {
   const [posts, setPosts] = useState([]);
   const [activeCategory, setActiveCategory] = useState('All');
@@ -36,13 +41,13 @@ export default function Blog() {
       <section style={s.section}>
         <div style={s.container}>
           {loading ? (
-            <p style={{ textAlign: 'center', color: '#6b7280' }}>Loading posts...</p>
+            <p style={{ textAlign: 'center', color: 'var(--text-muted)', padding: '3rem' }}>Loading posts...</p>
           ) : (
             <>
               <div style={s.categories}>
                 {categories.map(cat => (
                   <button key={cat} onClick={() => setActiveCategory(cat)}
-                    style={{ ...s.catBtn, backgroundColor: activeCategory === cat ? '#2563eb' : '#e5e7eb', color: activeCategory === cat ? 'white' : '#1f2937' }}>
+                    style={{ ...s.catBtn, ...(activeCategory === cat ? s.catActive : {}) }}>
                     {cat}
                   </button>
                 ))}
@@ -52,7 +57,8 @@ export default function Blog() {
                   <Card key={post._id} title={post.title} description={post.excerpt} image={post.image}>
                     <div style={s.meta}>
                       {post.category && <span style={s.badge}>{post.category}</span>}
-                      <span style={s.date}>{new Date(post.publishedAt || post.createdAt).toLocaleDateString()}</span>
+                      <span style={s.metaText}>📅 {new Date(post.publishedAt || post.createdAt).toLocaleDateString('en-PK', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                      <span style={s.metaText}>⏱ {readTime(post.excerpt)}</span>
                     </div>
                     <button style={s.readMore} onClick={() => window.location.href = `/blog/${post._id}`}>
                       Read More →
@@ -75,10 +81,11 @@ const s = {
   section: { padding: '4rem 1rem', backgroundColor: 'var(--bg)' },
   container: { maxWidth: '1200px', margin: '0 auto' },
   categories: { display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '2rem', justifyContent: 'center' },
-  catBtn: { padding: '0.5rem 1rem', borderRadius: '8px', border: 'none', cursor: 'pointer', fontWeight: '600', transition: 'all 0.2s' },
+  catBtn: { padding: '0.5rem 1.25rem', borderRadius: '999px', border: '1px solid var(--border)', cursor: 'pointer', fontWeight: '600', fontSize: '0.875rem', backgroundColor: 'var(--surface)', color: 'var(--text-muted)', transition: 'all 0.2s' },
+  catActive: { backgroundColor: 'var(--primary)', color: 'white', borderColor: 'var(--primary)' },
   grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '2rem' },
-  meta: { display: 'flex', gap: '1rem', margin: '1rem 0', fontSize: '0.875rem', alignItems: 'center' },
-  badge: { backgroundColor: 'var(--primary-light)', color: 'var(--primary)', padding: '0.25rem 0.75rem', borderRadius: '4px', fontWeight: '600' },
-  date: { color: 'var(--text-muted)' },
-  readMore: { background: 'none', border: 'none', color: 'var(--primary)', cursor: 'pointer', fontWeight: '600', fontSize: '0.875rem', marginTop: '0.5rem', padding: 0 },
+  meta: { display: 'flex', gap: '0.5rem', flexWrap: 'wrap', margin: '1rem 0 0.5rem', fontSize: '0.8rem', alignItems: 'center' },
+  badge: { backgroundColor: 'var(--primary-light)', color: 'var(--primary)', padding: '0.2rem 0.6rem', borderRadius: '4px', fontWeight: '700' },
+  metaText: { color: 'var(--text-muted)' },
+  readMore: { background: 'none', border: 'none', color: 'var(--primary)', cursor: 'pointer', fontWeight: '700', fontSize: '0.875rem', padding: 0 },
 };
